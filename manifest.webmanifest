@@ -1,7 +1,7 @@
 {
   "name": "我的作品集",
   "short_name": "作品集",
-  "description": "中西醫師、譯者，用 AI 做親子教育與醫療衛教的網頁工具。",
+  "description": "中西醫師林俊言的作品集：譯作、推薦序、讀書心得，以及用 AI 製作的醫學科普與教學平台。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
