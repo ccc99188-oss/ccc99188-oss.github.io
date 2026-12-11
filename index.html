@@ -470,7 +470,7 @@
     {
       title: "培養心理強大的孩子",
       keys: "親子 教養 育兒 父母 Daniel Amen Charles Fay",
-      pinned: true,   // 置頂：永遠排在同分類第一個
+      pinned: true,   // 置頂：永遠排在同分類最前面
       desc: "130 項教養提醒卡片，整理自《Raising Mentally Strong Kids》。",
       icon: "🌱",
       cat: "讀書心得",
@@ -478,6 +478,7 @@
     },
     {
       title: "台中榮總精神科急性病房輔助學習平台",
+      last: true,   // 墊底：永遠排在同分類最後面
       keys: "精神醫學 psychiatry 中榮 醫學生 PGY",
       desc: "給精神科急性病房學員的教學平台，以虛構病人資料練習臨床思考。",
       icon: "🏥",
@@ -486,6 +487,7 @@
     },
     {
       title: "台中榮總兒科值班輔助平台",
+      last: true,   // 墊底：永遠排在同分類最後面
       keys: "小兒科 pediatrics 中榮 醫學生 PGY 點滴 黃疸",
       desc: "兒科值班速查：輸入體重自動算劑量、輸液、輸血與 TIT，需密碼。",
       icon: "🩺",
@@ -494,6 +496,7 @@
     },
     {
       title: "糖尿病機轉與用藥學習站",
+      pinned: true,
       keys: "diabetes DM 血糖 胰島素 insulin 慢性病 醫學生",
       desc: "從八重奏致病機轉出發，互動理解十類降血糖藥如何互補，附合併用藥探索器、臨床病例模擬與測驗字卡。",
       icon: "🩸",
@@ -502,6 +505,7 @@
     },
     {
       title: "值班常見主訴：病人睡不著怎麼辦？",
+      pinned: true,
       keys: "失眠 insomnia 睡眠 安眠藥 助眠 PGY",
       desc: "給實習醫學生的值班講義：先排除譫妄、戒斷與次發原因，再依睡眠型態與風險選藥，附指引出處與案例練習。",
       icon: "🌙",
@@ -605,6 +609,7 @@
     return row;
   }
 
+  const rank = p => p.pinned ? 0 : p.last ? 2 : 1;   // 置頂 → 一般 → 墊底
   const PREVIEW = 3;   // 「全部」裡每個分類先顯示幾個
 
   function render() {
@@ -612,7 +617,7 @@
     const q = search.value.trim();
     const list = projects
       .filter(p => (current === "全部" || p.cat === current) && matches(p))
-      .sort((a, b) => (cats.indexOf(a.cat) - cats.indexOf(b.cat)) || ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)));
+      .sort((a, b) => (cats.indexOf(a.cat) - cats.indexOf(b.cat)) || (rank(a) - rank(b)));
     if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
