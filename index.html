@@ -268,16 +268,30 @@
   .card[data-cat="衛教資料"] .icon { background: var(--warm-soft); }
   .card[data-cat="讀書心得"] .icon { background: var(--plum-soft); }
   .card[data-cat="學習資源"] .icon { background: var(--blue-soft); }
-  .card h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
-  .card p { margin: 4px 0 8px; color: var(--muted); font-size: .88rem; }
+  .card h4 { margin: 0; font-size: 1rem; line-height: 1.4; }
+  .card p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
   .tag {
-    display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 6px;
+    display: inline-block; margin-top: 8px; font-size: .75rem; padding: 2px 8px; border-radius: 6px;
     background: var(--accent-soft); color: var(--accent); font-weight: 600;
   }
   .card[data-cat="衛教資料"] .tag { background: var(--warm-soft); color: var(--warm); }
   .card[data-cat="讀書心得"] .tag { background: var(--plum-soft); color: var(--plum); }
   .card[data-cat="學習資源"] .tag { background: var(--blue-soft); color: var(--blue); }
   .empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); grid-column: 1 / -1; }
+
+  /* 分類小標題與「看全部」 */
+  .group {
+    grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 18px; min-height: 34px;
+  }
+  .group:first-child { margin-top: 0; }
+  .group h3 { margin: 0; font-size: 1.05rem; }
+  .group h3 span { margin-left: 8px; font-size: .82rem; font-weight: 400; color: var(--muted); }
+  .all {
+    display: grid; place-items: center; padding: 14px 16px; border-radius: var(--radius);
+    border: 1px dashed var(--line); color: var(--accent); text-decoration: none; font-size: .92rem; font-weight: 600;
+  }
+  .all:hover { border-color: var(--accent); }
 
   /* 著作與推薦 */
   .books {
@@ -535,6 +549,9 @@
   const filters = document.getElementById("filters");
   // 分類順序：要新增分類就加在這裡
   const cats = ["全部", "讀書心得", "醫學科普", "衛教資料", "學習資源", "孩子遊戲"];
+  // 每個分類的網址代號，例如 chunyenlin.com/#learning（已經分享出去就不要再改）
+  const slugs = { "讀書心得": "reading", "醫學科普": "science", "衛教資料": "patients", "學習資源": "learning", "孩子遊戲": "kids" };
+  const SITE = "https://chunyenlin.com/";
   let current = "全部";
 
   const search = document.getElementById("search");
@@ -544,35 +561,79 @@
     return search.value.toLowerCase().split(/\s+/).every(w => text.includes(w));
   }
 
+  function card(p, showTag) {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = p.url;
+    a.dataset.cat = p.cat;
+    a.innerHTML = `
+      <div class="icon" aria-hidden="true">${p.icon}</div>
+      <div><h4></h4><p></p></div>`;
+    a.querySelector("h4").textContent = p.title;
+    a.querySelector("p").textContent = p.desc;
+    if (showTag) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = p.cat;
+      a.lastElementChild.appendChild(tag);
+    }
+    return a;
+  }
+
+  // 一個分類的小標題；單看一個分類時，旁邊多一個分享按鈕
+  function heading(c, count) {
+    const row = document.createElement("div");
+    row.className = "group";
+    const h = document.createElement("h3");
+    h.textContent = c;
+    const n = document.createElement("span");
+    n.textContent = `${count} 個`;
+    h.appendChild(n);
+    row.appendChild(h);
+    if (current === c) {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.textContent = "分享這個分類";
+      b.onclick = () => share(`${c}｜林俊言的作品集`, SITE + "#" + slugs[c]);
+      row.appendChild(b);
+    }
+    return row;
+  }
+
+  const PREVIEW = 3;   // 「全部」裡每個分類先顯示幾個
+
   function render() {
     grid.innerHTML = "";
+    const q = search.value.trim();
     const list = projects
       .filter(p => (current === "全部" || p.cat === current) && matches(p))
       .sort((a, b) => (cats.indexOf(a.cat) - cats.indexOf(b.cat)) || ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)));
     if (!list.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      const q = search.value.trim();
       empty.textContent = !q ? "這個分類的作品準備中 ✨"
         : `${current === "全部" ? "" : "「" + current + "」裡"}找不到「${q}」相關的作品`;
       grid.appendChild(empty);
       return;
     }
-    list.forEach(p => {
-        const a = document.createElement("a");
-        a.className = "card";
-        a.href = p.url;
-        a.dataset.cat = p.cat;
-        a.innerHTML = `
-          <div class="icon" aria-hidden="true">${p.icon}</div>
-          <div>
-            <h3></h3><p></p><span class="tag"></span>
-          </div>`;
-        a.querySelector("h3").textContent = p.title;
-        a.querySelector("p").textContent = p.desc;
-        a.querySelector(".tag").textContent = p.cat;
-        grid.appendChild(a);
-      });
+    if (q) {   // 搜尋結果：不分段，卡片上標出分類
+      list.forEach(p => grid.appendChild(card(p, true)));
+      return;
+    }
+    cats.forEach(c => {
+      const items = list.filter(p => p.cat === c);
+      if (!items.length) return;
+      grid.appendChild(heading(c, items.length));
+      const cut = current === "全部" && items.length > PREVIEW;
+      (cut ? items.slice(0, PREVIEW) : items).forEach(p => grid.appendChild(card(p, false)));
+      if (cut) {
+        const more = document.createElement("a");
+        more.className = "all";
+        more.href = "#" + slugs[c];
+        more.textContent = `看全部 ${items.length} 個${c} →`;
+        grid.appendChild(more);
+      }
+    });
   }
 
   function setCat(c) {
@@ -581,18 +642,30 @@
     render();
   }
 
+  // 網址裡的分類，例如 chunyenlin.com/#learning
+  const catFromUrl = () => Object.keys(slugs).find(c => "#" + slugs[c] === location.hash);
+  const setUrl = c => history.replaceState(null, "", slugs[c] ? "#" + slugs[c] : location.pathname + location.search);
+
   cats.forEach(c => {
     const b = document.createElement("button");
     b.className = "chip";
     b.textContent = c;
     b.setAttribute("aria-pressed", c === current);
-    b.onclick = () => setCat(c);
+    b.onclick = () => { setUrl(c); setCat(c); };
     filters.appendChild(b);
   });
   // 開始打字就從全部作品找；之後仍可再點分類縮小範圍
-  search.oninput = () => setCat("全部");
-  render();
+  search.oninput = () => { if (catFromUrl()) setUrl("全部"); setCat("全部"); };
 
+  const toWorks = () => document.getElementById("works").scrollIntoView();
+  addEventListener("hashchange", () => {
+    const c = catFromUrl();
+    if (c) { search.value = ""; setCat(c); toWorks(); }
+    else setCat("全部");
+  });
+  setCat(catFromUrl() || "全部");
+  // 從分類網址進來時直接看到作品；按「上一頁」回來時維持原本的捲動位置
+  if (catFromUrl() && performance.getEntriesByType("navigation")[0]?.type === "navigate") toWorks();
 
   const toast = document.getElementById("toast");
   function showToast(msg) {
@@ -601,15 +674,15 @@
     setTimeout(() => toast.classList.remove("show"), 1800);
   }
 
-  document.getElementById("share").onclick = async () => {
-    const data = { title: document.title, url: "https://chunyenlin.com/" };
+  async function share(title, url) {
     if (navigator.share) {
-      try { await navigator.share(data); } catch (e) {}
+      try { await navigator.share({ title, url }); } catch (e) {}
     } else {
-      await navigator.clipboard.writeText(data.url);
+      await navigator.clipboard.writeText(url);
       showToast("已複製網址");
     }
-  };
+  }
+  document.getElementById("share").onclick = () => share(document.title, SITE);
 </script>
 </body>
 </html>
