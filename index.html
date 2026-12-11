@@ -15,6 +15,125 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="林俊言的作品集">
 <meta property="og:description" content="中西醫師林俊言的作品集：譯作、推薦序、讀書心得，以及用 AI 製作的醫學科普與教學平台。">
+<meta name="author" content="林俊言 Chun-Yen Lin">
+<link rel="canonical" href="https://chunyenlin.com/">
+<!-- 給搜尋引擎看的作者與著作資料（不會顯示在網頁上） -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://chunyenlin.com/#website",
+   "url": "https://chunyenlin.com/",
+   "name": "林俊言的作品集",
+   "inLanguage": "zh-Hant",
+   "publisher": {
+    "@id": "https://chunyenlin.com/#person"
+   }
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://chunyenlin.com/#page",
+   "url": "https://chunyenlin.com/",
+   "name": "林俊言的作品集",
+   "inLanguage": "zh-Hant",
+   "isPartOf": {
+    "@id": "https://chunyenlin.com/#website"
+   },
+   "mainEntity": {
+    "@id": "https://chunyenlin.com/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://chunyenlin.com/#person",
+   "name": "林俊言",
+   "alternateName": [
+    "Chun-Yen Lin",
+    "林俊言醫師"
+   ],
+   "url": "https://chunyenlin.com/",
+   "image": "https://chunyenlin.com/avatar.jpg",
+   "jobTitle": [
+    "中西醫師",
+    "譯者"
+   ],
+   "description": "中西醫師、譯者。譯有三本醫學書，並為心靈工坊多本書籍撰寫推薦序。",
+   "knowsAbout": [
+    "中醫",
+    "針灸",
+    "慢性疼痛",
+    "精神醫學",
+    "心理諮商",
+    "失眠"
+   ]
+  },
+  {
+   "@type": "Book",
+   "name": "肌筋膜疼痛與機能障礙：激痛點手冊",
+   "isbn": "9789863684435",
+   "url": "https://hochi.new.meepshop.com/products/f4cdaa2f-75dd-4370-a2e4-bed5d6c6fb30",
+   "inLanguage": "zh-Hant",
+   "translator": {
+    "@id": "https://chunyenlin.com/#person"
+   }
+  },
+  {
+   "@type": "Book",
+   "name": "神經療法教科書及圖解：以局部麻醉劑診斷及治療",
+   "isbn": "9789860610024",
+   "url": "https://jcbooks.com.tw/products/page/?id=4238",
+   "inLanguage": "zh-Hant",
+   "translator": {
+    "@id": "https://chunyenlin.com/#person"
+   }
+  },
+  {
+   "@type": "Book",
+   "name": "奇經八脈與心理情緒的痛苦",
+   "isbn": "9789860610086",
+   "url": "https://www.sanmin.com.tw/product/index/012923285",
+   "inLanguage": "zh-Hant",
+   "translator": {
+    "@id": "https://chunyenlin.com/#person"
+   }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "Efficacy of Fu’s Subcutaneous Needling on Myofascial Trigger Points for Lateral Epicondylalgia: A Randomized Control Trial",
+   "url": "https://doi.org/10.1155/2022/5951327",
+   "datePublished": "2022-03-14",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "Periodical",
+    "name": "Evidence-Based Complementary and Alternative Medicine"
+   },
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Ching-Hsuan Huang"
+    },
+    {
+     "@id": "https://chunyenlin.com/#person"
+    },
+    {
+     "@type": "Person",
+     "name": "Mao-Feng Sun"
+    },
+    {
+     "@type": "Person",
+     "name": "Zhonghua Fu"
+    },
+    {
+     "@type": "Person",
+     "name": "Li-Wei Chou"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chunyenlin.com/">
 <meta property="og:image" content="https://chunyenlin.com/og-image.png">
@@ -193,6 +312,7 @@
     background: var(--warm-soft); color: var(--warm); font-weight: 600;
   }
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 28px; }
+  .notice { margin: 0 0 8px; font-size: .86rem; }
   .toast {
     position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
     transform: translateX(-50%); background: var(--ink); color: var(--bg);
@@ -272,7 +392,7 @@
   <input class="search" id="search" type="search" placeholder="搜尋作品，例如：失眠、糖尿病、榮格" aria-label="搜尋作品" autocomplete="off" enterkeyhint="search">
   <div class="grid" id="grid" aria-live="polite"></div>
 
-  <footer>頭像插圖：原作者 楊子新・AI 輔助改圖 林俊言<br>以 Claude 協助製作</footer>
+  <footer><p class="notice">內容僅供衛教與學習參考，不能取代醫師診療。</p>頭像插圖：原作者 楊子新・AI 輔助改圖 林俊言<br>以 Claude 協助製作</footer>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -286,7 +406,7 @@
       desc: "給小廚師的廚房小遊戲。",
       icon: "🐣",
       cat: "孩子遊戲",
-      url: "https://ccc99188-oss.github.io/egg-kitchen/"
+      url: "https://chunyenlin.com/egg-kitchen/"
     },
     {
       title: "已經足夠了：一位老醫師的自傳",
@@ -294,7 +414,7 @@
       desc: "80 歲的維也納醫師與心理治療師，回望遲來的醫師之路、自責與好奇心。",
       icon: "🌅",
       cat: "讀書心得",
-      url: "https://ccc99188-oss.github.io/ilse-kutschera/"
+      url: "https://chunyenlin.com/ilse-kutschera/"
     },
     {
       title: "Toxic 第二版：環境疾病與極度敏感",
@@ -302,7 +422,7 @@
       desc: "Neil Nathan 醫師談黴菌毒素、萊姆病與化學敏感，以及讓身體「重新開機」的治療順序。",
       icon: "🌿",
       cat: "讀書心得",
-      url: "https://ccc99188-oss.github.io/toxic-nathan/"
+      url: "https://chunyenlin.com/toxic-nathan/"
     },
     {
       title: "我的大統一理論：My Big TOE",
@@ -310,7 +430,7 @@
       desc: "物理學家 Tom Campbell 八百多頁的意識巨著：自由意志、意識品質與無條件的愛。",
       icon: "🌌",
       cat: "讀書心得",
-      url: "https://ccc99188-oss.github.io/my-big-toe/"
+      url: "https://chunyenlin.com/my-big-toe/"
     },
     {
       title: "心安在家：A Mind at Home with Itself",
@@ -318,7 +438,7 @@
       desc: "拜倫·凱蒂的轉念功課：不是用頭腦想出來，而是透過身體去質疑、見證自己的念頭。",
       icon: "🏡",
       cat: "讀書心得",
-      url: "https://ccc99188-oss.github.io/mind-at-home/"
+      url: "https://chunyenlin.com/mind-at-home/"
     },
     {
       title: "榮格的人生課",
@@ -335,7 +455,7 @@
       desc: "130 項教養提醒卡片，整理自《Raising Mentally Strong Kids》。",
       icon: "🌱",
       cat: "讀書心得",
-      url: "https://ccc99188-oss.github.io/mentally-strong-kids/"
+      url: "https://chunyenlin.com/mentally-strong-kids/"
     },
     {
       title: "台中榮總精神科急性病房輔助學習平台",
@@ -343,7 +463,7 @@
       desc: "給精神科急性病房學員的教學平台，以虛構病人資料練習臨床思考。",
       icon: "🏥",
       cat: "學習資源",
-      url: "https://ccc99188-oss.github.io/pmh-ffa8g8j7cye9/"
+      url: "https://chunyenlin.com/pmh-ffa8g8j7cye9/"
     },
     {
       title: "台中榮總兒科值班輔助平台",
@@ -351,7 +471,7 @@
       desc: "兒科值班速查：輸入體重自動算劑量、輸液、輸血與 TIT，需密碼。",
       icon: "🩺",
       cat: "學習資源",
-      url: "https://ccc99188-oss.github.io/ped-1adc98b7bae5/"
+      url: "https://chunyenlin.com/ped-1adc98b7bae5/"
     },
     {
       title: "糖尿病機轉與用藥學習站",
@@ -359,7 +479,7 @@
       desc: "從八重奏致病機轉出發，互動理解十類降血糖藥如何互補，附合併用藥探索器、臨床病例模擬與測驗字卡。",
       icon: "🩸",
       cat: "學習資源",
-      url: "https://ccc99188-oss.github.io/diabetes-learning/"
+      url: "https://chunyenlin.com/diabetes-learning/"
     },
     {
       title: "值班常見主訴：病人睡不著怎麼辦？",
@@ -367,7 +487,7 @@
       desc: "給實習醫學生的值班講義：先排除譫妄、戒斷與次發原因，再依睡眠型態與風險選藥，附指引出處與案例練習。",
       icon: "🌙",
       cat: "學習資源",
-      url: "https://ccc99188-oss.github.io/insomnia-oncall/"
+      url: "https://chunyenlin.com/insomnia-oncall/"
     },
     {
       title: "認識慢性失眠",
@@ -383,7 +503,7 @@
       desc: "一條藥物化學演化史：古柯葉、古柯鹼、局部麻醉藥，一路走到今天的胃腸藥。",
       icon: "💊",
       cat: "醫學科普",
-      url: "https://ccc99188-oss.github.io/coca-to-mosapride/"
+      url: "https://chunyenlin.com/coca-to-mosapride/"
     },
     {
       title: "美舒鬱（Trazodone）的故事",
@@ -391,7 +511,7 @@
       desc: "一顆藥的兩種身分：原本是抗憂鬱藥，後來成了助眠藥。劑量不同，它幾乎就是兩種不同的藥。",
       icon: "💊",
       cat: "醫學科普",
-      url: "https://ccc99188-oss.github.io/trazodone-story/"
+      url: "https://chunyenlin.com/trazodone-story/"
     },
     {
       title: "[精神科] 認識善思達長效針",
@@ -399,7 +519,7 @@
       desc: "給病人的長效針衛教：打針流程、副作用、常見問題與下次打針日期。",
       icon: "💉",
       cat: "衛教資料",
-      url: "https://ccc99188-oss.github.io/invega-sustenna-edu/"
+      url: "https://chunyenlin.com/invega-sustenna-edu/"
     },
     {
       title: "干擾睡眠的八大因素",
@@ -407,7 +527,7 @@
       desc: "失眠往往是結果：八個關鍵問診找出干擾睡眠的根源，附自我檢核與睡前放鬆練習。",
       icon: "🌙",
       cat: "衛教資料",
-      url: "https://ccc99188-oss.github.io/sleep-8-factors/"
+      url: "https://chunyenlin.com/sleep-8-factors/"
     }
   ];
 
